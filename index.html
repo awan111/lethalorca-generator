@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LethalOrca Fun Generator 🐋⚡</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0b0c10, #1f2833, #0b2545);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 650px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.2);
+            position: relative;
+        }
+
+        .audio-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #00f2fe;
+            color: #00f2fe;
+            padding: 8px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .audio-btn:hover {
+            background: #00f2fe;
+            color: #000;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #00f2fe;
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #c5c6c7;
+            margin-bottom: 20px;
+        }
+
+        /* Disclaimer Banner */
+        .disclaimer-box {
+            background: rgba(255, 193, 7, 0.1);
+            border: 1px solid #ffc107;
+            color: #ffc107;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+
+        /* Game Card Box */
+        .game-box {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(0, 242, 254, 0.3);
+        }
+
+        .result-display {
+            font-size: 1.4rem;
+            font-weight: bold;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4ee44e;
+            text-shadow: 0 0 5px rgba(78, 228, 78, 0.5);
+            margin-bottom: 20px;
+        }
+
+        .spin-btn {
+            background: linear-gradient(45deg, #00f2fe, #4facfe);
+            color: #000;
+            font-size: 1.2rem;
+            font-weight: bold;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.5);
+            transition: transform 0.2s, box-shadow 0.2s;
+            width: 100%;
+        }
+
+        .spin-btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.8);
+        }
+
+        .spin-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Social CTA Links */
+        .social-section {
+            margin-top: 20px;
+        }
+
+        .social-title {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        .links-grid {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .cta-btn {
+            flex: 1;
+            min-width: 140px;
+            padding: 12px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            color: #fff;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .btn-pump {
+            background: #00c853;
+            box-shadow: 0 0 10px rgba(0, 200, 83, 0.4);
+        }
+
+        .btn-x {
+            background: #1da1f2;
+            box-shadow: 0 0 10px rgba(29, 161, 242, 0.4);
+        }
+
+        .btn-tg {
+            background: #0088cc;
+            box-shadow: 0 0 10px rgba(0, 136, 204, 0.4);
+        }
+
+        .cta-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            margin-top: 25px;
+            font-size: 0.8rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Audio Control -->
+        <button class="audio-btn" id="audioToggle" onclick="toggleAudio()">🔊 Sound: ON</button>
+
+        <!-- Title -->
+        <h1>🐋 LETHAL ORCA ⚡</h1>
+        <p class="subtitle">The Official 1 Give / 2 Take Fun Generator!</p>
+
+        <!-- Disclaimer -->
+        <div class="disclaimer-box">
+            <strong>⚠️ DISCLAIMER: FOR FUN ONLY!</strong><br>
+            This mini-game is purely for entertainment purposes. No real money, cryptocurrency, or financial gains/losses occur within this generator. Have fun, test your luck, and join the community!
+        </div>
+
+        <!-- Game Box -->
+        <div class="game-box">
+            <div class="result-display" id="resultText">Press the button to play! 🎲</div>
+            <button class="spin-btn" id="spinBtn" onclick="generateOutcome()">⚡ GIVE 1 OR TAKE 2? GENERATE! ⚡</button>
+        </div>
+
+        <!-- Links Section -->
+        <div class="social-section">
+            <p class="social-title">🚀 Join the LethalOrca Movement!</p>
+            <div class="links-grid">
+                <!-- Replace with your actual links -->
+                <a href="https://pump.fun" target="_blank" class="cta-btn btn-pump">💊 Buy on Pump.fun</a>
+                <a href="https://x.com" target="_blank" class="cta-btn btn-x">𝕏 Follow X</a>
+                <a href="https://t.me" target="_blank" class="cta-btn btn-tg">✈️ Join Telegram</a>
+            </div>
+        </div>
+
+        <footer>Powered by LethalOrca Community 🌊</footer>
+    </div>
+
+    <script>
+        // Array of Fun Outcomes
+        const outcomes = [
+            "🐋 LETHAL ORCA SAYS: Give 1 Smile, Take 2x Moon Energy!",
+            "💎 DIAMOND HANDS! You TAKE 2 Virtual SOL & Hold!",
+            "🌊 ORCA WAVE: Give 1 Retweet, Take 2x Community Luck!",
+            "⚡ ULTRA LUCKY! You GIVE 1 Orca Hug, TAKE 2 Rocket Ships 🚀🚀!",
+            "🔥 DEV DUMP PROOF! LethalOrca protects your vibe!",
+            "🎯 TAKE 2 imaginary tokens, GIVE 1 high-five to the Orca!",
+            "🏆 JACKPOT! You give 1 SOL vibe, take 200% imaginary profit!",
+            "🐋 LETHAL POWER: Take 2 Diamond Armor shields against rugs!"
+        ];
+
+        let soundEnabled = true;
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        // Synthetic Sound Generator (No external MP3 links required)
+        function playSound(freq, duration) {
+            if (!soundEnabled) return;
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {
+                console.log("Audio not allowed yet");
+            }
+        }
+
+        function toggleAudio() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById("audioToggle");
+            btn.innerText = soundEnabled ? "🔊 Sound: ON" : "🔇 Sound: OFF";
+        }
+
+        function generateOutcome() {
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            const btn = document.getElementById("spinBtn");
+            const resultDisplay = document.getElementById("resultText");
+
+            btn.disabled = true;
+            resultDisplay.style.color = "#00f2fe";
+            
+            let counter = 0;
+            const interval = setInterval(() => {
+                const randomTemp = outcomes[Math.floor(Math.random() * outcomes.length)];
+                resultDisplay.innerText = randomTemp;
+                playSound(300 + (counter * 50), 0.05);
+                counter++;
+
+                if (counter > 10) {
+                    clearInterval(interval);
+                    const finalOutcome = outcomes[Math.floor(Math.random() * outcomes.length)];
+                    resultDisplay.innerText = finalOutcome;
+                    resultDisplay.style.color = "#4ee44e";
+                    playSound(600, 0.3);
+                    btn.disabled = false;
+                }
+            }, 80);
+        }
+    </script>
+</body>
+</html>
