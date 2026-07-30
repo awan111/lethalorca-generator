@@ -68,6 +68,44 @@
             margin-bottom: 20px;
         }
 
+        /* Contract Address Box */
+        .ca-box {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px dashed #00f2fe;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .ca-text {
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: #00f2fe;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .copy-btn {
+            background: #00f2fe;
+            color: #000;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.8rem;
+            white-space: nowrap;
+        }
+
+        .copy-btn:hover {
+            background: #4facfe;
+        }
+
         /* Disclaimer Banner */
         .disclaimer-box {
             background: rgba(255, 193, 7, 0.1);
@@ -90,7 +128,7 @@
         }
 
         .result-display {
-            font-size: 1.4rem;
+            font-size: 1.3rem;
             font-weight: bold;
             min-height: 80px;
             display: flex;
@@ -99,6 +137,7 @@
             color: #4ee44e;
             text-shadow: 0 0 5px rgba(78, 228, 78, 0.5);
             margin-bottom: 20px;
+            padding: 0 10px;
         }
 
         .spin-btn {
@@ -191,6 +230,12 @@
         <h1>🐋 LETHAL ORCA ⚡</h1>
         <p class="subtitle">The Official 1 Give / 2 Take Fun Generator!</p>
 
+        <!-- Contract Address Box (Copy Feature) -->
+        <div class="ca-box">
+            <span class="ca-text" id="caAddress">CA: 0x0000000000000000000000000000000000pump</span>
+            <button class="copy-btn" id="copyBtn" onclick="copyCA()">📋 Copy CA</button>
+        </div>
+
         <!-- Disclaimer -->
         <div class="disclaimer-box">
             <strong>⚠️ DISCLAIMER: FOR FUN ONLY!</strong><br>
@@ -233,7 +278,19 @@
         let soundEnabled = true;
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
-        // Synthetic Sound Generator (No external MP3 links required)
+        // Copy Contract Address Function
+        function copyCA() {
+            const caText = document.getElementById("caAddress").innerText.replace("CA: ", "");
+            navigator.clipboard.writeText(caText).then(() => {
+                const copyBtn = document.getElementById("copyBtn");
+                copyBtn.innerText = "✅ Copied!";
+                setTimeout(() => {
+                    copyBtn.innerText = "📋 Copy CA";
+                }, 2000);
+            });
+        }
+
+        // Synthetic Sound Generator
         function playSound(freq, duration) {
             if (!soundEnabled) return;
             try {
@@ -248,7 +305,7 @@
                 osc.start();
                 osc.stop(audioCtx.currentTime + duration);
             } catch (e) {
-                console.log("Audio not allowed yet");
+                console.log("Audio waiting for user interaction");
             }
         }
 
